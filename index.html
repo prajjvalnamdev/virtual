@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Virtual Chemistry Laboratory — Determination of Chloride Ions in Water by Argentometric Titration (Mohr's Method). Interactive experiment simulation for students.">
+  <title>Virtual Chemistry Lab — Mohr's Method | Chloride Ion Determination</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚗️</text></svg>">
+</head>
+<body>
+
+  <!-- ========== PROGRESS BAR ========== -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">⚗️</div>
+      <span>VirtualLab</span>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#introduction">Introduction</a></li>
+      <li><a href="#theory">Theory</a></li>
+      <li><a href="#apparatus">Apparatus</a></li>
+      <li><a href="#chemicals">Chemicals</a></li>
+      <li><a href="#virtual-lab">Virtual Lab</a></li>
+      <li><a href="#observation">Observation</a></li>
+      <li><a href="#calculations">Calculations</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#viva">Viva Voce</a></li>
+      <li><a href="#safety">Safety</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" title="Toggle Sound">🔊</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle Theme">🌙</button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-particles">
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+      <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    </div>
+    <div class="floating-equipment">
+      <div class="float-item">🧪</div>
+      <div class="float-item">⚗️</div>
+      <div class="float-item">🔬</div>
+      <div class="float-item">🧫</div>
+      <div class="float-item">💧</div>
+      <div class="float-item">🧬</div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        Virtual Chemistry Laboratory
+      </div>
+      <h1>Determination of <span class="gradient-text">Chloride Ions</span> in Water</h1>
+      <p class="hero-subtitle">Perform argentometric titration using Mohr's Method in a fully interactive virtual lab. Learn, experiment, and analyze — no physical equipment needed.</p>
+      <div class="hero-buttons">
+        <a href="#virtual-lab" class="btn btn-primary">🧪 Start Experiment</a>
+        <a href="#introduction" class="btn btn-secondary">📖 Learn Theory</a>
+      </div>
+      <div class="hero-objectives">
+        <div class="objective-card">
+          <div class="obj-icon">🎯</div>
+          <h4>Understand Principles</h4>
+          <p>Learn argentometric titration and Mohr's method theory</p>
+        </div>
+        <div class="objective-card">
+          <div class="obj-icon">🧪</div>
+          <h4>Perform Titration</h4>
+          <p>Interactive step-by-step virtual experiment simulation</p>
+        </div>
+        <div class="objective-card">
+          <div class="obj-icon">📊</div>
+          <h4>Analyze Results</h4>
+          <p>Calculate chloride concentration and assess water quality</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== QUICK NAV ========== -->
+  <section class="quick-nav" id="quickNav">
+    <div class="container">
+      <div class="nav-cards">
+        <a href="#introduction" class="nav-card reveal"><div class="card-num">01</div><div class="card-icon">📖</div><h4>Introduction</h4><p>Chloride ions & principles</p></a>
+        <a href="#theory" class="nav-card reveal"><div class="card-num">02</div><div class="card-icon">⚛️</div><h4>Theory</h4><p>Reactions & mechanisms</p></a>
+        <a href="#apparatus" class="nav-card reveal"><div class="card-num">03</div><div class="card-icon">🔬</div><h4>Apparatus</h4><p>Lab equipment</p></a>
+        <a href="#chemicals" class="nav-card reveal"><div class="card-num">04</div><div class="card-icon">🧪</div><h4>Chemicals</h4><p>Reagents & solutions</p></a>
+        <a href="#virtual-lab" class="nav-card reveal"><div class="card-num">05</div><div class="card-icon">💻</div><h4>Virtual Lab</h4><p>Interactive simulation</p></a>
+        <a href="#observation" class="nav-card reveal"><div class="card-num">06</div><div class="card-icon">📋</div><h4>Observation</h4><p>Data recording</p></a>
+        <a href="#calculations" class="nav-card reveal"><div class="card-num">07</div><div class="card-icon">🔢</div><h4>Calculations</h4><p>Formulas & results</p></a>
+        <a href="#results" class="nav-card reveal"><div class="card-num">08</div><div class="card-icon">📊</div><h4>Results</h4><p>Analysis & report</p></a>
+        <a href="#viva" class="nav-card reveal"><div class="card-num">09</div><div class="card-icon">❓</div><h4>Viva Voce</h4><p>Quiz & assessment</p></a>
+        <a href="#safety" class="nav-card reveal"><div class="card-num">10</div><div class="card-icon">⚠️</div><h4>Safety</h4><p>Precautions & PPE</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INTRODUCTION ========== -->
+  <section class="section" id="introduction">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 01</div>
+        <h2>Introduction</h2>
+        <p>Understanding chloride ions and their significance in water quality analysis</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-content reveal">
+          <h3>What are Chloride Ions?</h3>
+          <p>Chloride ions (Cl⁻) are among the most common anions found in natural water. They originate from the dissolution of salt deposits, industrial discharges, and sewage contamination.</p>
+          <p>The determination of chloride content is essential for assessing water quality for drinking, industrial, and agricultural purposes. High chloride levels can impart a salty taste, corrode pipes, and indicate potential contamination.</p>
+          <h3 style="margin-top:24px;">Principle of Argentometric Titration</h3>
+          <p>In Mohr's method, chloride ions are titrated with a standard silver nitrate solution using potassium chromate as an indicator. Silver ions react preferentially with chloride ions to form white silver chloride precipitate. Once all chloride is consumed, excess Ag⁺ reacts with CrO₄²⁻ to form a reddish-brown silver chromate precipitate, signaling the endpoint.</p>
+        </div>
+        <div class="infographic-panel reveal">
+          <h3 style="margin-bottom:20px; font-size:1.1rem; color:var(--text-primary);">How Mohr's Method Works</h3>
+          <div class="chloride-cycle">
+            <div class="cycle-step">
+              <div class="step-num">1</div>
+              <div><h4>Water Sample</h4><p>Contains unknown Cl⁻ concentration</p></div>
+            </div>
+            <div class="cycle-step">
+              <div class="step-num">2</div>
+              <div><h4>Add Indicator</h4><p>K₂CrO₄ gives yellow color</p></div>
+            </div>
+            <div class="cycle-step">
+              <div class="step-num">3</div>
+              <div><h4>Titrate with AgNO₃</h4><p>Ag⁺ + Cl⁻ → AgCl↓ (white ppt)</p></div>
+            </div>
+            <div class="cycle-step">
+              <div class="step-num">4</div>
+              <div><h4>Endpoint Reached</h4><p>2Ag⁺ + CrO₄²⁻ → Ag₂CrO₄↓ (reddish-brown)</p></div>
+            </div>
+            <div class="cycle-step">
+              <div class="step-num">5</div>
+              <div><h4>Calculate Result</h4><p>Determine Cl⁻ concentration from volume used</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:48px;">
+        <h3 class="reveal" style="text-align:center;margin-bottom:24px;font-size:1.2rem;">Applications of Chloride Analysis</h3>
+        <div class="info-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+          <div class="info-card reveal">
+            <div class="ic-icon">🌊</div>
+            <div><h4>Environmental Monitoring</h4><p>Assessing surface and groundwater contamination levels</p></div>
+          </div>
+          <div class="info-card reveal">
+            <div class="ic-icon">🏭</div>
+            <div><h4>Industrial Applications</h4><p>Quality control in food, pharmaceuticals, and manufacturing</p></div>
+          </div>
+          <div class="info-card reveal">
+            <div class="ic-icon">🚰</div>
+            <div><h4>Drinking Water Safety</h4><p>Ensuring compliance with WHO and BIS guidelines (250 mg/L)</p></div>
+          </div>
+          <div class="info-card reveal">
+            <div class="ic-icon">🌱</div>
+            <div><h4>Agricultural Use</h4><p>Monitoring irrigation water salinity for crop health</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== THEORY ========== -->
+  <section class="section" id="theory" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 02</div>
+        <h2>Theory & Reactions</h2>
+        <p>Understanding the chemical principles behind Mohr's method</p>
+      </div>
+      <div class="reaction-showcase">
+        <div class="reaction-card reveal">
+          <h3>Main Reaction</h3>
+          <p class="reaction-label">Precipitation of Silver Chloride</p>
+          <div class="reaction-equation">
+            AgNO₃ + NaCl → <span class="precipitate">AgCl ↓</span> + NaNO₃
+          </div>
+          <p class="reaction-desc">Silver ions react with chloride ions to form an insoluble white precipitate of silver chloride. This reaction continues until all Cl⁻ ions are consumed.</p>
+        </div>
+        <div class="reaction-card reveal">
+          <h3>Endpoint Reaction</h3>
+          <p class="reaction-label">Formation of Silver Chromate</p>
+          <div class="reaction-equation">
+            2Ag⁺ + CrO₄²⁻ → <span class="indicator">Ag₂CrO₄ ↓</span>
+          </div>
+          <p class="reaction-desc">Once all chloride is precipitated, excess silver ions react with chromate indicator to form a reddish-brown silver chromate precipitate, marking the endpoint.</p>
+        </div>
+      </div>
+      <div class="section-header reveal" style="margin-bottom:32px;">
+        <h3 style="font-size:1.3rem;">Concept Flow</h3>
+        <p>Step-by-step conceptual understanding of the titration process</p>
+      </div>
+      <div class="concept-flow reveal">
+        <div class="concept-node">
+          <div class="cn-icon">💧</div>
+          <h4>Sample Preparation</h4>
+          <p>Pipette measured volume of water sample</p>
+        </div>
+        <div class="concept-node">
+          <div class="cn-icon">🟡</div>
+          <h4>Add Indicator</h4>
+          <p>K₂CrO₄ imparts yellow colour</p>
+        </div>
+        <div class="concept-node">
+          <div class="cn-icon">⬇️</div>
+          <h4>Titration</h4>
+          <p>Add AgNO₃ from burette dropwise</p>
+        </div>
+        <div class="concept-node">
+          <div class="cn-icon">⚪</div>
+          <h4>AgCl Formation</h4>
+          <p>White precipitate forms continuously</p>
+        </div>
+        <div class="concept-node">
+          <div class="cn-icon">🔴</div>
+          <h4>Endpoint</h4>
+          <p>Persistent reddish-brown colour appears</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== APPARATUS ========== -->
+  <section class="section" id="apparatus">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 03</div>
+        <h2>Apparatus & Equipment</h2>
+        <p>Interactive laboratory equipment used in this experiment</p>
+      </div>
+      <div class="apparatus-grid">
+        <!-- Burette -->
+        <div class="apparatus-card reveal" data-equip="burette">
+          <div class="equip-visual">
+            <svg viewBox="0 0 80 160" xmlns="http://www.w3.org/2000/svg">
+              <rect x="30" y="0" width="20" height="8" rx="2" fill="#8899aa"/>
+              <rect x="35" y="8" width="10" height="120" rx="2" fill="rgba(10,124,255,0.15)" stroke="#8899aa" stroke-width="1.5"/>
+              <rect x="37" y="30" width="6" height="80" fill="rgba(10,124,255,0.3)" rx="1"/>
+              <rect x="33" y="128" width="14" height="6" rx="2" fill="#8899aa"/>
+              <line x1="38" y1="134" x2="42" y2="148" stroke="#8899aa" stroke-width="2"/>
+              <!-- Graduations -->
+              <line x1="45" y1="20" x2="50" y2="20" stroke="#8899aa" stroke-width="0.5"/>
+              <line x1="45" y1="40" x2="52" y2="40" stroke="#8899aa" stroke-width="0.5"/>
+              <line x1="45" y1="60" x2="50" y2="60" stroke="#8899aa" stroke-width="0.5"/>
+              <line x1="45" y1="80" x2="52" y2="80" stroke="#8899aa" stroke-width="0.5"/>
+              <line x1="45" y1="100" x2="50" y2="100" stroke="#8899aa" stroke-width="0.5"/>
+              <text x="54" y="42" font-size="6" fill="#8899aa">10</text>
+              <text x="54" y="82" font-size="6" fill="#8899aa">30</text>
+            </svg>
+          </div>
+          <h3>Burette</h3>
+          <p>Delivers measured volumes of AgNO₃ solution with precision (50 mL capacity, ±0.05 mL)</p>
+          <span class="equip-tag">Measurement</span>
+        </div>
+        <!-- Pipette -->
+        <div class="apparatus-card reveal" data-equip="pipette">
+          <div class="equip-visual">
+            <svg viewBox="0 0 80 160" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="40" cy="8" rx="8" ry="6" fill="#dda0dd" opacity="0.5"/>
+              <line x1="40" y1="14" x2="40" y2="130" stroke="#8899aa" stroke-width="3"/>
+              <circle cx="40" cy="90" r="8" fill="none" stroke="#8899aa" stroke-width="1.5"/>
+              <line x1="40" y1="130" x2="40" y2="150" stroke="#8899aa" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Pipette</h3>
+          <p>Measures exact volume (20 mL) of water sample for transfer to conical flask</p>
+          <span class="equip-tag">Transfer</span>
+        </div>
+        <!-- Conical Flask -->
+        <div class="apparatus-card reveal" data-equip="flask">
+          <div class="equip-visual">
+            <svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="40,10 60,10 85,110 15,110" fill="rgba(10,124,255,0.08)" stroke="#8899aa" stroke-width="1.5" stroke-linejoin="round"/>
+              <rect x="38" y="2" width="24" height="10" rx="2" fill="none" stroke="#8899aa" stroke-width="1.5"/>
+              <polygon points="22,90 78,90 85,110 15,110" fill="rgba(255,200,50,0.2)"/>
+              <ellipse cx="50" cy="110" rx="35" ry="5" fill="none" stroke="#8899aa" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Conical Flask</h3>
+          <p>Holds the water sample and indicator during titration (250 mL Erlenmeyer)</p>
+          <span class="equip-tag">Reaction Vessel</span>
+        </div>
+        <!-- Beaker -->
+        <div class="apparatus-card reveal" data-equip="beaker">
+          <div class="equip-visual">
+            <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="10" width="70" height="90" rx="4" fill="rgba(10,124,255,0.08)" stroke="#8899aa" stroke-width="1.5"/>
+              <path d="M85 30 Q95 35 95 45 Q95 55 85 60" fill="none" stroke="#8899aa" stroke-width="1.5"/>
+              <rect x="20" y="50" width="60" height="45" fill="rgba(10,124,255,0.15)" rx="2"/>
+              <line x1="15" y1="30" x2="22" y2="30" stroke="#8899aa" stroke-width="0.5"/>
+              <line x1="15" y1="50" x2="22" y2="50" stroke="#8899aa" stroke-width="0.5"/>
+              <line x1="15" y1="70" x2="22" y2="70" stroke="#8899aa" stroke-width="0.5"/>
+            </svg>
+          </div>
+          <h3>Beaker</h3>
+          <p>Used for preparing and storing solutions, waste collection</p>
+          <span class="equip-tag">Storage</span>
+        </div>
+        <!-- Funnel -->
+        <div class="apparatus-card reveal" data-equip="funnel">
+          <div class="equip-visual">
+            <svg viewBox="0 0 80 140" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="10,10 70,10 48,70 32,70" fill="rgba(10,124,255,0.06)" stroke="#8899aa" stroke-width="1.5"/>
+              <rect x="35" y="70" width="10" height="60" fill="none" stroke="#8899aa" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Funnel</h3>
+          <p>Assists in filling the burette with AgNO₃ solution without spillage</p>
+          <span class="equip-tag">Transfer Aid</span>
+        </div>
+        <!-- Wash Bottle -->
+        <div class="apparatus-card reveal" data-equip="wash-bottle">
+          <div class="equip-visual">
+            <svg viewBox="0 0 80 140" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="40" cy="100" rx="25" ry="30" fill="rgba(10,124,255,0.1)" stroke="#8899aa" stroke-width="1.5"/>
+              <path d="M40 70 L40 30 Q40 20 35 15" fill="none" stroke="#8899aa" stroke-width="1.5"/>
+              <circle cx="33" cy="12" r="3" fill="#8899aa"/>
+              <rect x="38" y="68" width="4" height="8" fill="#8899aa"/>
+              <ellipse cx="40" cy="100" rx="20" ry="18" fill="rgba(10,124,255,0.15)"/>
+            </svg>
+          </div>
+          <h3>Wash Bottle</h3>
+          <p>Contains distilled water for rinsing apparatus and washing down flask walls</p>
+          <span class="equip-tag">Cleaning</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CHEMICALS ========== -->
+  <section class="section" id="chemicals" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 04</div>
+        <h2>Chemicals & Reagents</h2>
+        <p>Click on any card to flip and view detailed information</p>
+      </div>
+      <div class="chemicals-grid">
+        <!-- Silver Nitrate -->
+        <div class="chemical-card reveal">
+          <div class="chemical-card-inner">
+            <div class="chemical-front">
+              <div class="chem-icon silver">🪙</div>
+              <h3>Silver Nitrate</h3>
+              <div class="chem-formula">AgNO₃</div>
+              <p class="chem-role">Standard Titrant</p>
+            </div>
+            <div class="chemical-back">
+              <h4>Silver Nitrate Details</h4>
+              <div class="chem-detail"><span class="cd-label">Formula:</span><span>AgNO₃</span></div>
+              <div class="chem-detail"><span class="cd-label">Mol. Wt:</span><span>169.87 g/mol</span></div>
+              <div class="chem-detail"><span class="cd-label">State:</span><span>White crystalline solid</span></div>
+              <div class="chem-detail"><span class="cd-label">Normality:</span><span>N/50 (0.02 N) standard solution</span></div>
+              <div class="chem-detail"><span class="cd-label">Role:</span><span>Reacts with Cl⁻ to form AgCl precipitate</span></div>
+              <div class="chem-detail"><span class="cd-label">Hazards:</span></div>
+              <div class="hazard-badges">
+                <span class="hazard-badge corrosive">Corrosive</span>
+                <span class="hazard-badge oxidizer">Oxidizer</span>
+                <span class="hazard-badge irritant">Stains Skin</span>
+              </div>
+              <div class="chem-detail"><span class="cd-label">Safety:</span><span>Wear gloves. Avoid skin contact. Causes black stains.</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Potassium Chromate -->
+        <div class="chemical-card reveal">
+          <div class="chemical-card-inner">
+            <div class="chemical-front">
+              <div class="chem-icon yellow">🟡</div>
+              <h3>Potassium Chromate</h3>
+              <div class="chem-formula">K₂CrO₄</div>
+              <p class="chem-role">Indicator</p>
+            </div>
+            <div class="chemical-back">
+              <h4>Potassium Chromate Details</h4>
+              <div class="chem-detail"><span class="cd-label">Formula:</span><span>K₂CrO₄</span></div>
+              <div class="chem-detail"><span class="cd-label">Mol. Wt:</span><span>194.19 g/mol</span></div>
+              <div class="chem-detail"><span class="cd-label">State:</span><span>Yellow crystalline powder</span></div>
+              <div class="chem-detail"><span class="cd-label">Conc:</span><span>5% aqueous solution</span></div>
+              <div class="chem-detail"><span class="cd-label">Role:</span><span>Indicator — forms reddish-brown Ag₂CrO₄ at endpoint</span></div>
+              <div class="chem-detail"><span class="cd-label">Hazards:</span></div>
+              <div class="hazard-badges">
+                <span class="hazard-badge irritant">Irritant</span>
+                <span class="hazard-badge corrosive">Toxic</span>
+              </div>
+              <div class="chem-detail"><span class="cd-label">Safety:</span><span>Use in fume hood. Avoid inhalation. Chromium compound — handle with care.</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Water Sample -->
+        <div class="chemical-card reveal">
+          <div class="chemical-card-inner">
+            <div class="chemical-front">
+              <div class="chem-icon blue">💧</div>
+              <h3>Water Sample</h3>
+              <div class="chem-formula">H₂O + Cl⁻</div>
+              <p class="chem-role">Analyte</p>
+            </div>
+            <div class="chemical-back">
+              <h4>Water Sample Details</h4>
+              <div class="chem-detail"><span class="cd-label">Type:</span><span>Unknown water sample for analysis</span></div>
+              <div class="chem-detail"><span class="cd-label">Volume:</span><span>20 mL pipetted for each trial</span></div>
+              <div class="chem-detail"><span class="cd-label">Contains:</span><span>Dissolved Cl⁻ ions (unknown concentration)</span></div>
+              <div class="chem-detail"><span class="cd-label">pH Range:</span><span>6.5 – 10 (required for Mohr's method)</span></div>
+              <div class="chem-detail"><span class="cd-label">Note:</span><span>Sample must be free from interfering ions like S²⁻, PO₄³⁻, CO₃²⁻</span></div>
+              <div class="chem-detail"><span class="cd-label">Storage:</span><span>Keep in clean, stoppered glass bottle</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VIRTUAL LABORATORY ========== -->
+  <section class="section" id="virtual-lab">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 05</div>
+        <h2>Virtual Laboratory</h2>
+        <p>Perform the titration step by step in this interactive simulation</p>
+      </div>
+      <div class="lab-container reveal">
+        <!-- Steps Panel -->
+        <div class="lab-steps-panel">
+          <h3>🔬 Lab Steps</h3>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">Configure your sample, then click each step.</p>
+          <!-- Sample Configuration -->
+          <div class="lab-config" id="labConfig">
+            <div class="lab-config-title">⚙️ Sample Setup</div>
+            <div class="lab-config-row">
+              <label for="sampleVolInput">Sample Volume</label>
+              <div class="lab-config-input">
+                <input type="number" id="sampleVolInput" value="20" min="5" max="100" step="1">
+                <span>mL</span>
+              </div>
+            </div>
+            <div class="lab-config-row">
+              <label for="normalityInput">AgNO₃ Normality</label>
+              <div class="lab-config-input">
+                <input type="number" id="normalityInput" value="0.02" min="0.001" max="1" step="0.001">
+                <span>N</span>
+              </div>
+            </div>
+            <div class="lab-config-row">
+              <label for="chlorideInput">Cl⁻ in Sample <span style="font-size:0.7rem;color:var(--text-muted);">(approx)</span></label>
+              <div class="lab-config-input">
+                <input type="number" id="chlorideInput" value="" min="10" max="2000" step="1" placeholder="Random">
+                <span>mg/L</span>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="applyLabConfig()" style="width:100%;justify-content:center;margin-top:8px;padding:8px 16px;font-size:0.8rem;">✅ Apply Settings</button>
+          </div>
+          <div class="lab-step active" data-step="1">
+            <div class="step-indicator">1</div>
+            <div class="step-text">Fill burette with AgNO₃</div>
+          </div>
+          <div class="lab-step" data-step="2">
+            <div class="step-indicator">2</div>
+            <div class="step-text">Pipette water sample into flask</div>
+          </div>
+          <div class="lab-step" data-step="3">
+            <div class="step-indicator">3</div>
+            <div class="step-text">Add K₂CrO₄ indicator</div>
+          </div>
+          <div class="lab-step" data-step="4">
+            <div class="step-indicator">4</div>
+            <div class="step-text">Perform titration</div>
+          </div>
+          <div class="lab-step" data-step="5">
+            <div class="step-indicator">5</div>
+            <div class="step-text">Observe colour change</div>
+          </div>
+          <div class="lab-step" data-step="6">
+            <div class="step-indicator">6</div>
+            <div class="step-text">Detect endpoint</div>
+          </div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+            <button class="btn btn-sm" id="resetBtn" onclick="resetLab()" style="width:100%;justify-content:center;background:rgba(255,59,92,0.1);color:var(--danger);border:1px solid rgba(255,59,92,0.3);font-weight:600;">🔄 Reset Experiment</button>
+          </div>
+        </div>
+        <!-- Lab Workspace -->
+        <div class="lab-workspace">
+          <!-- Instruction Banner -->
+          <div class="lab-instruction-banner" id="labInstructionBanner">
+            <span class="lib-step-badge" id="libStepBadge">Step 1</span>
+            <span class="lib-text" id="libText">Click the button below to fill the burette with AgNO₃ solution.</span>
+          </div>
+          <div class="volume-display">
+            <div class="vol-label">Burette Reading</div>
+            <div class="vol-value" id="buretteReading">0.00 mL</div>
+          </div>
+          <div class="lab-bench">
+            <canvas id="labCanvas" width="800" height="450"></canvas>
+          </div>
+          <div class="lab-feedback" id="labFeedback">
+            <span class="feedback-icon">🔬</span>
+            <span class="feedback-text">Click "Fill Burette" to begin the experiment.</span>
+          </div>
+          <!-- Controls -->
+          <div class="lab-controls">
+            <button class="btn btn-primary" id="labActionBtn" onclick="labAction()">🧪 Fill Burette</button>
+            <button class="btn btn-accent" id="addDropBtn" style="display:none;" onclick="addDrop()">💧 Add Drop (0.05 mL)</button>
+            <button class="btn btn-accent" id="add1mLBtn" style="display:none;background:#2196F3;border-color:#2196F3;" onclick="add1mL()">🌊 Add 1.0 mL</button>
+            <button class="btn btn-accent" id="flowBtn" style="display:none;background:#4CAF50;border-color:#4CAF50;" onclick="toggleFlow()">▶️ Start Flow</button>
+            <button class="btn" id="resetBtnMain" onclick="resetLab()" style="background:rgba(255,59,92,0.1);color:var(--danger);border:1px solid rgba(255,59,92,0.3);">🔄 Reset</button>
+          </div>
+          <!-- Completion Overlay -->
+          <div class="lab-complete-overlay" id="labCompleteOverlay" style="display:none;">
+            <div class="lco-content">
+              <div style="font-size:3rem;margin-bottom:12px;">🎉</div>
+              <h3 style="color:var(--text-primary);margin-bottom:8px;">Titration Complete!</h3>
+              <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:4px;">Endpoint detected — persistent reddish-brown Ag₂CrO₄ precipitate formed.</p>
+              <p style="color:#00d4aa;font-weight:600;font-size:0.85rem;margin-bottom:12px;">✅ Result has been automatically recorded in the observation table!</p>
+              <p style="font-family:'JetBrains Mono',monospace;font-size:1.3rem;color:var(--primary);font-weight:700;margin-bottom:20px;" id="lcoVolume">Volume used: — mL</p>
+              <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="resetLab()">🔄 New Trial</button>
+                <a href="#observation" class="btn btn-accent btn-sm">📋 View Observation Table</a>
+                <a href="#calculations" class="btn btn-sm" style="background:var(--bg-glass);border:1px solid var(--border-color);color:var(--text-primary);">🔢 Calculations</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OBSERVATION TABLE ========== -->
+  <section class="section" id="observation" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 06</div>
+        <h2>Observation Table</h2>
+        <p>Record your titration readings and see auto-calculated results</p>
+      </div>
+      <div class="observation-wrapper reveal" style="display: block;">
+        <div>
+          <!-- Blank Table -->
+          <div class="obs-table-container" style="margin-bottom: 24px;">
+            <h3 style="margin-bottom: 12px; font-size: 1.1rem; color: var(--text-primary);">Blank Indicator correction:</h3>
+            <table class="obs-table" id="blankTable">
+              <thead>
+                <tr>
+                  <th rowspan="2" style="vertical-align: middle;">S.No.</th>
+                  <th rowspan="2" style="vertical-align: middle;">Volume of K₂CrO₄ (ml)</th>
+                  <th colspan="2" style="text-align: center; border-bottom: 1px solid var(--border-subtle);">Burette Reading (ml)</th>
+                  <th rowspan="2" style="vertical-align: middle;">Volume of AgNO₃ (ml) V<sub>b</sub></th>
+                </tr>
+                <tr>
+                  <th style="border-top: none;">Initial</th>
+                  <th style="border-top: none;">Final</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>1 ml</td>
+                  <td><input type="number" id="blankInit" step="0.01" value="0.00" onchange="calculateVolumes()"></td>
+                  <td><input type="number" id="blankFinal" step="0.01" value="0.10" onchange="calculateVolumes()"></td>
+                  <td id="blankVol">0.10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Main Table -->
+          <div class="obs-table-container">
+            <h3 style="margin-bottom: 12px; font-size: 1.1rem; color: var(--text-primary);">Water Sample v/s AgNO₃:</h3>
+            <table class="obs-table" id="obsTable">
+              <thead>
+                <tr>
+                  <th rowspan="2" style="vertical-align: middle;">S. No.</th>
+                  <th rowspan="2" style="vertical-align: middle;">Volume of water sample (ml)</th>
+                  <th colspan="2" style="text-align: center; border-bottom: 1px solid var(--border-subtle);">Burette Reading (ml)</th>
+                  <th rowspan="2" style="vertical-align: middle;">Volume of AgNO₃ (ml) V<sub>t</sub></th>
+                  <th rowspan="2"></th>
+                </tr>
+                <tr>
+                  <th style="border-top: none;">Initial</th>
+                  <th style="border-top: none;">Final</th>
+                </tr>
+              </thead>
+              <tbody id="obsTableBody">
+                <tr>
+                  <td>1</td>
+                  <td class="sample-vol-cell">20</td>
+                  <td><input type="number" class="init-reading" step="0.01" placeholder="0.00" value="0.00"></td>
+                  <td><input type="number" class="final-reading" step="0.01" placeholder="0.00"></td>
+                  <td class="volume-cell">—</td>
+                  <td><button class="delete-row" onclick="deleteRow(this)">✕</button></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td class="sample-vol-cell">20</td>
+                  <td><input type="number" class="init-reading" step="0.01" placeholder="0.00" value="0.00"></td>
+                  <td><input type="number" class="final-reading" step="0.01" placeholder="0.00"></td>
+                  <td class="volume-cell">—</td>
+                  <td><button class="delete-row" onclick="deleteRow(this)">✕</button></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td class="sample-vol-cell">20</td>
+                  <td><input type="number" class="init-reading" step="0.01" placeholder="0.00" value="0.00"></td>
+                  <td><input type="number" class="final-reading" step="0.01" placeholder="0.00"></td>
+                  <td class="volume-cell">—</td>
+                  <td><button class="delete-row" onclick="deleteRow(this)">✕</button></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="obs-table-actions">
+              <button class="btn btn-sm btn-primary" onclick="addRow()">+ Add Trial</button>
+              <button class="btn btn-sm btn-accent" onclick="calculateVolumes()">Calculate</button>
+            </div>
+            <div class="mean-display" id="meanDisplay" style="display:none; margin-top: 20px;">
+              <span class="mean-label">Mean Concordant Titer (V<sub>t</sub>)</span>
+              <span class="mean-value" id="meanValue">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CALCULATIONS ========== -->
+  <section class="section" id="calculations">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 07</div>
+        <h2>Calculations</h2>
+        <p>Determine the chloride ion concentration using the titration data</p>
+      </div>
+      <div class="calc-layout reveal">
+        <div class="formula-display">
+          <h3 style="margin-bottom:16px;">Steps for Calculation:</h3>
+          <div class="formula-box">
+            <div class="formula-text" style="font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.8;">
+              N₁V₁ (Water Sample) = N₂V₂ (Standard AgNO₃)<br>
+              Volume of Standard AgNO₃ used = (V<sub>t</sub> - V<sub>b</sub>) = V₂ ml<br>
+              N₁V₁ = N₂V₂<br>
+              N₁ = N₂ × V₂ / V₁<br>
+              Strength of Cl⁻ ions = N₁ × 35.5 × 1000 mg/lit = _____ ppm.
+            </div>
+          </div>
+          <h4 style="margin-top: 20px; margin-bottom:16px;">Step-by-Step Solution:</h4>
+          <div class="calc-steps" id="calcSteps">
+            <div class="calc-step" data-delay="0"><span class="cs-num">1</span><span>Volume of water sample (V₁) = <strong id="stepS">— ml</strong></span></div>
+            <div class="calc-step" data-delay="150"><span class="cs-num">2</span><span>Volume of AgNO₃ used (V₂) = <strong id="stepV2">— ml</strong> (<span id="stepVt">—</span> - <span id="stepVb">—</span>)</span></div>
+            <div class="calc-step" data-delay="300"><span class="cs-num">3</span><span>Normality of AgNO₃ (N₂) = <strong id="stepN">— N</strong></span></div>
+            <div class="calc-step" data-delay="450"><span class="cs-num">4</span><span>Normality of water sample (N₁) = <strong id="stepN1">—</strong> (<span id="stepN_2">—</span> × <span id="stepV2_2">—</span> / <span id="stepS_2">—</span>)</span></div>
+            <div class="calc-step" data-delay="600"><span class="cs-num">5</span><span>Strength of Cl⁻ ions = <span id="stepCalc">— × 35.5 × 1000</span></span></div>
+            <div class="calc-step" data-delay="800"><span class="cs-num">✓</span><span>Result = <strong id="stepResult" style="color:var(--primary);font-size:1.1rem;">— ppm</strong></span></div>
+          </div>
+        </div>
+        <div class="calculator-panel">
+          <h3 style="margin-bottom:24px;">🔢 Auto Calculator</h3>
+          <div class="calc-input-group">
+            <label>Mean Titer (V<sub>t</sub>)</label>
+            <div class="input-with-unit">
+              <input type="number" id="calcVt" step="0.01" placeholder="0.00">
+              <span class="unit">ml</span>
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>Blank Correction (V<sub>b</sub>)</label>
+            <div class="input-with-unit">
+              <input type="number" id="calcVb" step="0.01" value="0.10" placeholder="0.10">
+              <span class="unit">ml</span>
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>Normality of AgNO₃</label>
+            <div class="input-with-unit">
+              <input type="number" id="calcN" step="0.001" value="0.02" placeholder="0.02">
+              <span class="unit">N</span>
+            </div>
+          </div>
+          <div class="calc-input-group" style="display:none;">
+            <label>Equivalent Weight of Cl⁻</label>
+            <div class="input-with-unit">
+              <input type="number" id="calcE" value="35.5" step="0.1">
+              <span class="unit">g/eq</span>
+            </div>
+          </div>
+          <div class="calc-input-group">
+            <label>Volume of Water Sample (V₁)</label>
+            <div class="input-with-unit">
+              <input type="number" id="calcS" value="20" step="1">
+              <span class="unit">ml</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="performCalculation()">Calculate</button>
+          <div class="calc-result" id="calcResultBox" style="display:none;">
+            <div class="result-label">Strength of Chloride ions</div>
+            <div class="result-value"><span id="calcResultValue">0</span><span class="result-unit"> ppm</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESULTS ========== -->
+  <section class="section" id="results" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 08</div>
+        <h2>Project Submission</h2>
+      </div>
+      <div class="results-grid reveal" style="grid-template-columns: 1fr;">
+        <div class="result-summary-card" style="text-align: left; padding: 32px;">
+          <h3 style="margin-bottom: 20px; font-size: 1.5rem; text-decoration: underline;">Result:</h3>
+          <p style="font-size: 1.2rem; line-height: 1.6; color: var(--text-primary); margin-bottom: 30px;">
+            The strength of Chloride ions present in the water sample is <strong id="finalResultVal" style="color: var(--primary); border-bottom: 1px dashed var(--primary); padding: 0 8px;">_____________</strong> ppm.
+          </p>
+
+          <h3 style="margin-bottom: 16px; font-size: 1.5rem; text-decoration: underline;">Precautions:</h3>
+          <ol style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary); margin-left: 20px; margin-bottom: 30px;">
+            <li>The whole apparatus must be washed with distilled water.</li>
+            <li>The same amount of the indicator must be added each time.</li>
+            <li>The reaction mixture should be briskly shaken during the titration.</li>
+          </ol>
+
+          <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="generateReport()">📄 Download Project Report</button>
+            <button class="btn btn-accent" onclick="openCertificateModal()">🏆 Get Certificate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VIVA VOCE ========== -->
+  <section class="section" id="viva">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 09</div>
+        <h2>Viva Voce</h2>
+        <p>Test your understanding with this interactive quiz</p>
+      </div>
+      <div class="quiz-container reveal">
+        <div class="quiz-header">
+          <div class="quiz-progress">
+            <div class="qp-bar"><div class="qp-fill" id="quizProgressFill" style="width:0%"></div></div>
+            <span class="qp-text" id="quizProgressText">0 / 10</span>
+          </div>
+          <div class="quiz-score">⭐ <span id="quizScoreDisplay">0</span></div>
+        </div>
+        <div class="quiz-card" id="quizCard">
+          <span class="quiz-category" id="quizCategory">Theory</span>
+          <p class="quiz-question" id="quizQuestion">Loading question...</p>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
+          <div class="quiz-actions">
+            <button class="btn btn-sm btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display:none;">Next Question →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SAFETY ========== -->
+  <section class="section" id="safety" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Section 10</div>
+        <h2>Safety Measures</h2>
+        <p>Essential precautions for handling chemicals and equipment</p>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-card reveal">
+          <div class="safety-icon">🧤</div>
+          <h3>Personal Protective Equipment</h3>
+          <ul class="safety-list">
+            <li>Wear laboratory coat at all times</li>
+            <li>Use nitrile or latex gloves when handling chemicals</li>
+            <li>Wear safety goggles to protect eyes</li>
+            <li>Use closed-toe shoes in the laboratory</li>
+            <li>Tie back long hair and avoid loose clothing</li>
+          </ul>
+        </div>
+        <div class="safety-card reveal">
+          <div class="safety-icon">⚗️</div>
+          <h3>Chemical Handling</h3>
+          <ul class="safety-list">
+            <li>AgNO₃ causes black stains — avoid skin contact</li>
+            <li>K₂CrO₄ is toxic — handle in fume hood</li>
+            <li>Never pipette by mouth — use rubber bulb</li>
+            <li>Wash hands thoroughly after the experiment</li>
+            <li>Label all solutions clearly</li>
+          </ul>
+        </div>
+        <div class="safety-card reveal">
+          <div class="safety-icon">🗑️</div>
+          <h3>Waste Disposal</h3>
+          <ul class="safety-list">
+            <li>Collect silver-containing waste in designated container</li>
+            <li>Do not pour chromate solutions down the drain</li>
+            <li>Follow institution's chemical waste disposal guidelines</li>
+            <li>Rinse all glassware with distilled water before disposal</li>
+            <li>Report any spills immediately to the instructor</li>
+          </ul>
+        </div>
+        <div class="safety-card reveal">
+          <div class="safety-icon">🚨</div>
+          <h3>Emergency Procedures</h3>
+          <ul class="safety-list">
+            <li>Know the location of fire extinguisher and first aid kit</li>
+            <li>Eye exposure: flush with water for 15 minutes</li>
+            <li>Skin contact: wash with soap and water</li>
+            <li>Chemical spill: alert instructor, evacuate if needed</li>
+            <li>Know emergency exit routes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>⚗️ Virtual Chemistry Lab</h3>
+          <p>An interactive platform for learning analytical chemistry through virtual experiments. Designed for undergraduate chemistry students.</p>
+          <p style="font-size:0.8rem;color:var(--text-muted);">Department of Chemistry</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#home">Home</a>
+          <a href="#introduction">Introduction</a>
+          <a href="#theory">Theory</a>
+          <a href="#virtual-lab">Virtual Lab</a>
+          <a href="#viva">Quiz</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#calculations">Calculations</a>
+          <a href="#results">Results</a>
+          <a href="#safety">Safety Guide</a>
+          <a href="#observation">Observation Table</a>
+        </div>
+        <div class="footer-col">
+          <h4>References</h4>
+          <a href="#">Vogel's Textbook of Quantitative Analysis</a>
+          <a href="#">BIS IS 10500 Standards</a>
+          <a href="#">WHO Water Quality Guidelines</a>
+          <a href="#">APHA Standard Methods</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Virtual Chemistry Laboratory. All rights reserved.</span>
+        <span>Built with 💙 for Chemistry Education</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== CHATBOT ========== -->
+  <button class="chatbot-toggle" id="chatbotToggle" aria-label="Open AI Lab Assistant">🤖</button>
+  <div class="chatbot-panel" id="chatbotPanel">
+    <div class="chatbot-header">
+      <div class="bot-avatar">🤖</div>
+      <div class="bot-info">
+        <h4>Lab Assistant</h4>
+        <span>Online — Ask me anything</span>
+      </div>
+    </div>
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-message bot">Hello! I'm your virtual lab assistant. Ask me anything about Mohr's method, chloride determination, or how to use this lab. 🧪</div>
+    </div>
+    <div class="chatbot-input">
+      <input type="text" id="chatInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">Send</button>
+    </div>
+  </div>
+
+  <!-- ========== ACHIEVEMENT TOAST ========== -->
+  <div class="achievement-toast" id="achievementToast">
+    <span class="ach-icon" id="achIcon">🏆</span>
+    <div class="ach-text">
+      <h4 id="achTitle">Achievement Unlocked!</h4>
+      <p id="achDesc">Description</p>
+    </div>
+  </div>
+
+  <!-- ========== CERTIFICATE MODAL ========== -->
+  <div class="modal-overlay" id="certModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCertModal()">✕</button>
+      <h3 style="margin-bottom:16px;">🏆 Experiment Completion Certificate</h3>
+      <div class="calc-input-group">
+        <label>Enter Your Name</label>
+        <div class="input-with-unit">
+          <input type="text" id="certName" placeholder="Your Full Name">
+          <span class="unit" style="cursor:pointer;" onclick="generateCertificate()">Generate</span>
+        </div>
+      </div>
+      <div class="cert-canvas-wrapper">
+        <canvas id="certCanvas" width="700" height="500"></canvas>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="downloadCertificate()">📥 Download Certificate</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -376,20 +376,20 @@ function drawLab() {
   }
 
   // Draw burette stand
-  const bx = w * 0.3;
+  const bx = w / 2 - 80;
   const by = 30;
   // Stand base
   labCtx.fillStyle = isDark ? '#4a5568' : '#8899aa';
-  labCtx.fillRect(bx - 60, benchY - 10, 120, 10);
+  labCtx.fillRect(bx - 50, benchY - 10, 100, 10);
   // Stand rod
   labCtx.fillRect(bx - 3, by, 6, benchY - by - 10);
   // Clamp
-  labCtx.fillRect(bx, by + 20, 30, 6);
+  labCtx.fillRect(bx, by + 20, 120, 6);
 
   // Burette
-  const buretteX = bx + 30;
+  const buretteX = bx + 120;
   const buretteTop = by + 10;
-  const buretteHeight = 280;
+  const buretteHeight = 180;
   const buretteWidth = 16;
 
   // Burette body
@@ -454,8 +454,22 @@ function drawLab() {
   }
 
   // Conical Flask
-  const fx = w * 0.55;
-  const fy = benchY;
+  const fx = buretteX;
+
+  // Magnetic Stirrer Plate
+  const plateW = 120;
+  const plateH = 14;
+  labCtx.fillStyle = isDark ? '#334155' : '#cbd5e1';
+  labCtx.fillRect(fx - plateW/2, benchY - plateH, plateW, plateH);
+  labCtx.fillStyle = isDark ? '#1e293b' : '#94a3b8';
+  labCtx.fillRect(fx - plateW/2, benchY - plateH, plateW, 4); // top surface
+  // Stirrer dial
+  labCtx.fillStyle = isDark ? '#0f172a' : '#64748b';
+  labCtx.beginPath();
+  labCtx.arc(fx + 30, benchY - plateH/2 + 2, 4, 0, Math.PI * 2);
+  labCtx.fill();
+
+  const fy = benchY - plateH; // Flask sits on top of the plate
   const fNeckW = 20;
   const fBaseW = 100;
   const fHeight = 130;
@@ -511,6 +525,23 @@ function drawLab() {
     labCtx.fillStyle = liqColor;
     labCtx.fill();
 
+    // Magnetic stirrer (Stir bar) inside the flask
+    const stirrerW = 24;
+    const stirrerH = 6;
+    const stirrerY = fy - 9;
+    let currentW = stirrerW;
+    // Animate spinning if titrating
+    if (state.titrating && !state.endpointReached) {
+      currentW = Math.max(2, stirrerW * Math.abs(Math.cos(Date.now() * 0.015)));
+    }
+    labCtx.fillStyle = isDark ? '#e2e8f0' : '#ffffff';
+    labCtx.beginPath();
+    labCtx.ellipse(fx, stirrerY, currentW / 2, stirrerH / 2, 0, 0, Math.PI * 2);
+    labCtx.fill();
+    labCtx.lineWidth = 1;
+    labCtx.strokeStyle = isDark ? '#94a3b8' : '#999999';
+    labCtx.stroke();
+
     // White precipitate particles (AgCl) if titrating
     if (state.buretteVolume > 0 && state.indicatorAdded) {
       const numParticles = Math.min(Math.floor(state.buretteVolume * 3), 40);
@@ -534,11 +565,14 @@ function drawLab() {
   labCtx.font = '11px Inter';
   labCtx.textAlign = 'center';
   labCtx.fillText('Burette (AgNO₃)', buretteX, buretteTop - 16);
-  labCtx.fillText('Conical Flask', fx, fy + 20);
+  
+  // Shift flask label down below the stirrer plate
+  const labelY = benchY + 18; 
+  labCtx.fillText('Conical Flask', fx, labelY);
   if (state.sampleAdded && !state.indicatorAdded) {
-    labCtx.fillText('Water Sample', fx, fy + 34);
+    labCtx.fillText('Water Sample', fx, labelY + 14);
   } else if (state.indicatorAdded) {
-    labCtx.fillText('Sample + K₂CrO₄', fx, fy + 34);
+    labCtx.fillText('Sample + K₂CrO₄', fx, labelY + 14);
   }
 
   // Endpoint celebration particles
